@@ -1,0 +1,13 @@
+# Normalise line endings in the repository; check out with the platform default
+* text=auto
+
+# Windows batch files must keep CRLF to run reliably in cmd.exe
+*.bat text eol=crlf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.pdf binary
+
+# Intentionally vulnerable fixtures: keep them out of GitHub's language stats
+samples/** linguist-documentation

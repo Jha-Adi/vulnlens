@@ -1,0 +1,4 @@
+Configuration,Precision,Recall,F1,CWE accuracy,Evidence-valid rate,Fix-verified rate,Avg time/file (s),TP,FP,FN
+Static-only,0.48,0.92,0.63,1.00,n/a,n/a,0.39,12,13,1
+LLM-only verdict,0.75,0.46,0.57,1.00,0.75,n/a,0.40,6,2,7
+Full VulnLens,1.00,0.46,0.63,1.00,1.00,1.00 (6/6),0.59,6,0,7

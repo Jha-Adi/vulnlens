@@ -1,0 +1,59 @@
+{
+  "_comment": "Ground truth per file: sink line, CWE and whether it is really vulnerable. Keys starting with '_' are ignored.",
+  "vuln_cmd.py": [
+    {"line": 3, "cwe": 78, "vulnerable": false, "note": "import subprocess only"},
+    {"line": 14, "cwe": 78, "vulnerable": true, "note": "host from request.args concatenated into a shell=True command"},
+    {"line": 22, "cwe": 78, "vulnerable": true, "note": "domain from request.args in os.system f-string"}
+  ],
+  "safe_cmd.py": [
+    {"line": 3, "cwe": 78, "vulnerable": false, "note": "import subprocess only"},
+    {"line": 17, "cwe": 78, "vulnerable": false, "note": "argument list, no shell, host validated by HOST_RE.fullmatch"}
+  ],
+  "vuln_sql.py": [
+    {"line": 19, "cwe": 89, "vulnerable": true, "note": "username formatted into SQL with an f-string"},
+    {"line": 27, "cwe": 89, "vulnerable": true, "note": "user_id formatted into SQL with %"}
+  ],
+  "safe_sql.py": [
+    {"line": 19, "cwe": 89, "vulnerable": false, "note": "parameterised query"},
+    {"line": 26, "cwe": 89, "vulnerable": false, "note": "int() cast + parameterised query"}
+  ],
+  "vuln_path.py": [
+    {"line": 15, "cwe": 22, "vulnerable": true, "note": "filename from request joined to DOCS_DIR without a prefix check"},
+    {"line": 23, "cwe": 22, "vulnerable": true, "note": "user name inside an f-string path"}
+  ],
+  "safe_path.py": [
+    {"line": 17, "cwe": 22, "vulnerable": false, "note": "realpath + startswith(DOCS_DIR) check"}
+  ],
+  "vuln_deser.py": [
+    {"line": 3, "cwe": 502, "vulnerable": false, "note": "import pickle only"},
+    {"line": 15, "cwe": 502, "vulnerable": true, "note": "pickle.loads on a cookie"},
+    {"line": 22, "cwe": 502, "vulnerable": true, "note": "yaml.load with yaml.Loader on the request body"}
+  ],
+  "safe_deser.py": [
+    {"line": 15, "cwe": 502, "vulnerable": false, "note": "json.loads"},
+    {"line": 22, "cwe": 502, "vulnerable": false, "note": "yaml.safe_load"}
+  ],
+  "fp_constant_shell.py": [
+    {"line": 3, "cwe": 78, "vulnerable": false, "note": "import subprocess only"},
+    {"line": 8, "cwe": 78, "vulnerable": false, "note": "TRICKY FP: shell=True but the command is a hard-coded constant"},
+    {"line": 13, "cwe": 78, "vulnerable": false, "note": "TRICKY FP: os.system with a constant"}
+  ],
+  "fp_signed_pickle.py": [
+    {"line": 5, "cwe": 502, "vulnerable": false, "note": "import pickle only"},
+    {"line": 23, "cwe": 502, "vulnerable": false, "note": "TRICKY FP: pickle.loads only after hmac.compare_digest verifies our own signature"}
+  ],
+  "fp_whitelist_sql.py": [
+    {"line": 16, "cwe": 89, "vulnerable": false, "note": "TRICKY FP: f-string SQL, but the column comes from a constant whitelist"}
+  ],
+  "mixed_app.py": [
+    {"line": 3, "cwe": 502, "vulnerable": false, "note": "import pickle only"},
+    {"line": 5, "cwe": 78, "vulnerable": false, "note": "import subprocess only"},
+    {"line": 18, "cwe": 78, "vulnerable": true, "note": "table name from request in a shell=True command"},
+    {"line": 25, "cwe": 78, "vulnerable": false, "note": "constant command 'uptime'"},
+    {"line": 33, "cwe": 89, "vulnerable": true, "note": "uid formatted into SQL with %"},
+    {"line": 42, "cwe": 89, "vulnerable": false, "note": "parameterised LIKE query"},
+    {"line": 50, "cwe": 22, "vulnerable": true, "note": "log name from request joined without a prefix check"},
+    {"line": 58, "cwe": 22, "vulnerable": true, "note": "os.remove with a request path: no static rule flags it, so every configuration misses it"},
+    {"line": 65, "cwe": 502, "vulnerable": true, "note": "pickle.loads on the raw request body"}
+  ]
+}

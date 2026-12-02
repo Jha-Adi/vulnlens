@@ -1,0 +1,15 @@
+# Core
+bandit>=1.7.9          # M2 static analyser (run as `python -m bandit -f json`)
+requests>=2.31         # HTTP calls to Ollama / Gemini / Groq (no vendor SDKs needed)
+python-dotenv>=1.0     # loads settings from .env
+
+# UI
+streamlit>=1.36
+pandas>=2.0
+
+# Tests
+pytest>=8.0
+
+# Optional (not installed by default): Semgrep as a second static analyser.
+# On Windows it often fails to install; VulnLens skips it automatically when absent.
+# semgrep>=1.70
